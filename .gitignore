@@ -1,0 +1,96 @@
+# =============================================================================
+# Gradle (Shared: Spring Boot & Android)
+# =============================================================================
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle-wrapper.jar
+
+# Local Gradle properties & machine-specific paths
+local.properties
+gradle.properties.orig
+
+# =============================================================================
+# Kotlin & JVM
+# =============================================================================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.iws
+*.iml
+*.ipr
+hs_err_pid*
+replay_pid*
+
+# =============================================================================
+# Spring Boot
+# =============================================================================
+# Compiled/exploded archives and Spring logs
+*.log
+logs/
+out/
+target/
+
+# Local secrets & environment overrides (keep application.yml / application.properties templates)
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+application-local.properties
+application-secret.*
+
+# =============================================================================
+# Android
+# =============================================================================
+# NDK & CMake
+.cxx/
+.externalNativeBuild/
+
+# Android Studio / SDK caches & captures
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.orig
+*.jks
+*.keystore
+!debug.keystore
+signing.properties
+
+# Navigation & Compose compiler metrics (if generated locally)
+**/compose_compiler/
+
+# =============================================================================
+# IDEs & Editors
+# =============================================================================
+.idea/
+!.idea/codeStyles/
+!.idea/dictionaries/
+!.idea/runConfigurations/
+*.swp
+*.swo
+*~
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# =============================================================================
+# OS & Temporary Files
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+*.tmp
+*.bak
+*.cache
