@@ -6,13 +6,13 @@ import java.time.OffsetDateTime
 
 @Entity
 @Table(name = "tenants")
-class Tenant(
+class TenantEntity(
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	val id: Long? = null,
 
 	@Column(nullable = false, length = 120)
-	val name: String,
+	var name: String,
 
 	@Column(length = 255)
 	var email: String? = null,

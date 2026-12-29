@@ -25,7 +25,7 @@ class ServicesViewModel : ViewModel(){
 		viewModelScope.launch{
 			try{
 				_error.value = null
-				_services.value = RetrofitClient.api.getServices()
+				_services.value = RetrofitClient.serviceApi.getServices()
 			}catch(e: Exception){
 				_error.value = "Failed to load services: ${e.message}"
 			}
@@ -37,7 +37,7 @@ class ServicesViewModel : ViewModel(){
 		viewModelScope.launch{
 			try{
 				_error.value = null
-				val created = RetrofitClient.api.addService(
+				val created = RetrofitClient.serviceApi.addService(
 					CreateServiceRequest(name.trim(), isTenantService)
 				)
 				_services.value = _services.value + created
