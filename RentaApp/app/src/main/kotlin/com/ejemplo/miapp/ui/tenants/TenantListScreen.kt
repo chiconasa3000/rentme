@@ -1,4 +1,4 @@
-package com.ejemplo.miapp.ui
+package com.ejemplo.miapp.ui.tenants
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -21,7 +21,8 @@ import com.ejemplo.miapp.data.model.Tenant
 fun TenantListScreen(
 	tenants: List<Tenant>,
 	onAddTenantClick:() -> Unit,
-	onTenantClick: (Tenant) -> Unit
+	onTenantClick: (Tenant) -> Unit,
+	onRegisterPaymentClick: (Tenant) -> Unit
 ){
 	Scaffold(
 		topBar = {
@@ -54,7 +55,8 @@ fun TenantListScreen(
 					items(tenants, key={it.id?: it.hashCode()}){tenant->
 						TenantCard(
 							tenant = tenant,
-							onClick = {onTenantClick(tenant)}
+							onClick = {onTenantClick(tenant)},
+							onRegisterPaymentClick = { onRegisterPaymentClick(tenant) }
 						)
 					}
 				}
@@ -65,13 +67,15 @@ fun TenantListScreen(
 @Composable
 private fun TenantCard(
 	tenant: Tenant,
-	onClick: ()->Unit
+	onClick: ()->Unit,
+	onRegisterPaymentClick: () -> Unit
 ){
 	ElevatedCard(
 		modifier = Modifier
 			.fillMaxWidth()
 			.clickable{onClick()}
 	){
+		Column {
 		Row(
 			modifier = Modifier
 				.fillMaxWidth()
@@ -114,6 +118,15 @@ private fun TenantCard(
 				fontWeight = FontWeight.Bold,
 				color = MaterialTheme.colorScheme.primary
 			)
+		}
+		if (tenant.id != null) {
+			TextButton(
+				onClick = onRegisterPaymentClick,
+				modifier = Modifier.align(Alignment.End).padding(end = 8.dp)
+			) {
+				Text("Register payment")
+			}
+		}
 		}
 	}
 }

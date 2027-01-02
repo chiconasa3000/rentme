@@ -1,4 +1,4 @@
-package com.ejemplo.miapp.ui
+package com.ejemplo.miapp.ui.tenants
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -26,12 +27,12 @@ fun TenantFormScreen(
 ){
 	val isEditing = existingTenant != null
 
-	var fullName by remember { mutableStateOf(existingTenant?.fullName?:"")}
-	var phoneNumber by remember { mutableStateOf(existingTenant?.phoneNumber?:"")}
-	var monthlyRent by remember { mutableStateOf(existingTenant?.monthlyRent?.toString()?:"")}
-	var paymentDueDay by remember { mutableStateOf(existingTenant?.paymentDueDay?.toString()?:"1")}
-	var errorMessage by remember { mutableStateOf<String?>(null)}
-	var email by remember{mutableStateOf(existingTenant?.email?:"")}
+	var fullName by rememberSaveable { mutableStateOf(existingTenant?.fullName?:"")}
+	var phoneNumber by rememberSaveable { mutableStateOf(existingTenant?.phoneNumber?:"")}
+	var monthlyRent by rememberSaveable { mutableStateOf(existingTenant?.monthlyRent?.toString()?:"")}
+	var paymentDueDay by rememberSaveable { mutableStateOf(existingTenant?.paymentDueDay?.toString()?:"1")}
+	var errorMessage by rememberSaveable { mutableStateOf<String?>(null)}
+	var email by rememberSaveable {mutableStateOf(existingTenant?.email?:"")}
 
 	Scaffold(
 		topBar = {

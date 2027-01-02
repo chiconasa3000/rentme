@@ -1,4 +1,4 @@
-package com.ejemplo.miapp.ui
+package com.ejemplo.miapp.ui.tenants
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

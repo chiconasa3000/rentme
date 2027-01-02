@@ -38,4 +38,8 @@ object RetrofitClient{
 	val serviceApi: ServiceApi by lazy{
 		retrofit.create(ServiceApi::class.java)
 	}
+
+	val paymentApi: PaymentApi by lazy {
+		retrofit.create(PaymentApi::class.java)
+	}
 }

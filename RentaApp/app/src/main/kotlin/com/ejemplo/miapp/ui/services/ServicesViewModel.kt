@@ -1,4 +1,4 @@
-package com.ejemplo.miapp.ui
+package com.ejemplo.miapp.ui.services
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

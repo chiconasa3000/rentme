@@ -1,4 +1,4 @@
-package com.ejemplo.miapp.ui
+package com.ejemplo.miapp.ui.services
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
